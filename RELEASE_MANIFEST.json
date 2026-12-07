@@ -10,7 +10,7 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "sha256": "818420dfcd5cc3337b6f503dccf18af6d869717d3fec7b38184cb643d703897a"
+      "sha256": "606f50d8b872ec2917cb1498f247d985b15bd49cc32e525e45999a28f0f057e8"
     },
     {
       "path": ".gitignore",

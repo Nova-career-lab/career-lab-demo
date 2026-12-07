@@ -1,0 +1,55 @@
+{
+  "version": "0.2.2",
+  "isDemo": true,
+  "source": "Shared UI plus independently fictional Demo data; LF text output",
+  "files": [
+    {
+      "path": ".nojekyll",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "README_PUBLIC.md",
+      "sha256": "c3fe133322e3d4d4bdd48cff446e27aa79573d36bbe5ac8f52c9e6c82eae60ab"
+    },
+    {
+      "path": "app.js",
+      "sha256": "2fa5daf6c1219ab291be1dba0d74222c8f5305054225be66741f53ab6a007cc7"
+    },
+    {
+      "path": "commute.js",
+      "sha256": "207029b8bfc4d150def2be42b85ee8f8dccc15dfe1fdc3d757102d140625b286"
+    },
+    {
+      "path": "context.js",
+      "sha256": "89c6da8f92e85e5ff7360da17262293dba4b883a1a91777c3fa2bce833c8f786"
+    },
+    {
+      "path": "data/jobs.js",
+      "sha256": "e48a2733906b120328dae143f940dac69d3033f1ecf5aaece0c699f0130c0497"
+    },
+    {
+      "path": "data/profile.js",
+      "sha256": "1620988d53ed90910fc125b39d6dd7823110057f6ad5cc675d37c6a880e130a0"
+    },
+    {
+      "path": "data/source-manifest.json",
+      "sha256": "33d14fb5c37e6c6ecc8c88b1c06091b4dbaa7ec71adfa1f2b43fed93b60b87a4"
+    },
+    {
+      "path": "data/worklife.js",
+      "sha256": "b3be8857e764a451edb5d054f0cff439a99976d27b68a8998bd11e3c0cab502e"
+    },
+    {
+      "path": "index.html",
+      "sha256": "a446d91242ad045bc6ac1d5fe7626d8c8e86550c5eeb726cd8d9b6b759bfcbce"
+    },
+    {
+      "path": "model.js",
+      "sha256": "00ce3c3aa0a6efa8c736da2214b1a5741c635fbffa86d167d60dc15ffd7cdd66"
+    },
+    {
+      "path": "styles.css",
+      "sha256": "9fb2e42290f2a09feeecbae2d145738b424cf9ffc2bc7427ba0bbbdb0dbb3bcd"
+    }
+  ]
+}

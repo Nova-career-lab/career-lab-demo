@@ -38,11 +38,11 @@
     },
     {
       "path": "site/.nojekyll",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
     },
     {
       "path": "site/BUILD_MANIFEST.json",
-      "sha256": "30638688c480bf1a0250cfc1349ec40a0ecc73db72c1b75f17173f6050e2833e"
+      "sha256": "a2623a1162a379bf2fa02dfc7f4b88f923230df5a8f63498a5d4ee6236cf87c9"
     },
     {
       "path": "site/README_PUBLIC.md",

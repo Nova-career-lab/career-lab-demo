@@ -1,0 +1,92 @@
+{
+  "product": "Nova Career Lab Public Demo",
+  "version": "0.2.2",
+  "fictional": true,
+  "identity": "configured-project-identity",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "sha256": "818420dfcd5cc3337b6f503dccf18af6d869717d3fec7b38184cb643d703897a"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "1bd5ef2767065ba5b2e378ff59068243002d0beeef4a1ca7675c30c003041914"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "aaf0a69d7e567f8807f500fd8bc83c5c5a337bcac0422037f44c28d2ca1d1386"
+    },
+    {
+      "path": "IDENTITY_POLICY.json",
+      "sha256": "6b0690a3d7edea3d9c8cb360949dc04c49302eba21a9eda754cfde356b4863da"
+    },
+    {
+      "path": "PRIVACY.md",
+      "sha256": "f3aa0c9b7d5babbaffad84e9f7d4f2fdb22a23ada100e1e6845d4ce3f9d66d83"
+    },
+    {
+      "path": "README.md",
+      "sha256": "b1d8b4805090293c36e8dc32d40d33f30296a62c3f9c29fa967afd557e357966"
+    },
+    {
+      "path": "scripts/verify-release.mjs",
+      "sha256": "c093e2555ee126300463beb287e3f78e83c33622102b70f0968921bca96056d3"
+    },
+    {
+      "path": "site/.nojekyll",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "site/BUILD_MANIFEST.json",
+      "sha256": "30638688c480bf1a0250cfc1349ec40a0ecc73db72c1b75f17173f6050e2833e"
+    },
+    {
+      "path": "site/README_PUBLIC.md",
+      "sha256": "c3fe133322e3d4d4bdd48cff446e27aa79573d36bbe5ac8f52c9e6c82eae60ab"
+    },
+    {
+      "path": "site/app.js",
+      "sha256": "2fa5daf6c1219ab291be1dba0d74222c8f5305054225be66741f53ab6a007cc7"
+    },
+    {
+      "path": "site/commute.js",
+      "sha256": "207029b8bfc4d150def2be42b85ee8f8dccc15dfe1fdc3d757102d140625b286"
+    },
+    {
+      "path": "site/context.js",
+      "sha256": "89c6da8f92e85e5ff7360da17262293dba4b883a1a91777c3fa2bce833c8f786"
+    },
+    {
+      "path": "site/data/jobs.js",
+      "sha256": "e48a2733906b120328dae143f940dac69d3033f1ecf5aaece0c699f0130c0497"
+    },
+    {
+      "path": "site/data/profile.js",
+      "sha256": "1620988d53ed90910fc125b39d6dd7823110057f6ad5cc675d37c6a880e130a0"
+    },
+    {
+      "path": "site/data/source-manifest.json",
+      "sha256": "33d14fb5c37e6c6ecc8c88b1c06091b4dbaa7ec71adfa1f2b43fed93b60b87a4"
+    },
+    {
+      "path": "site/data/worklife.js",
+      "sha256": "b3be8857e764a451edb5d054f0cff439a99976d27b68a8998bd11e3c0cab502e"
+    },
+    {
+      "path": "site/index.html",
+      "sha256": "a446d91242ad045bc6ac1d5fe7626d8c8e86550c5eeb726cd8d9b6b759bfcbce"
+    },
+    {
+      "path": "site/model.js",
+      "sha256": "00ce3c3aa0a6efa8c736da2214b1a5741c635fbffa86d167d60dc15ffd7cdd66"
+    },
+    {
+      "path": "site/styles.css",
+      "sha256": "9fb2e42290f2a09feeecbae2d145738b424cf9ffc2bc7427ba0bbbdb0dbb3bcd"
+    }
+  ]
+}

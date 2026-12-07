@@ -1,0 +1,39 @@
+name: Publish reviewed Demo
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'I reviewed the dedicated project identity and public release files'
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: career-lab-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: ${{ inputs.publish == true }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify identity, history and release files
+        run: node scripts/verify-release.mjs --require-ready
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

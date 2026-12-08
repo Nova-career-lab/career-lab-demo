@@ -1,6 +1,6 @@
 {
   "product": "Nova Career Lab Public Demo",
-  "version": "0.2.2",
+  "version": "0.2.4",
   "fictional": true,
   "identity": "configured-project-identity",
   "files": [
@@ -18,7 +18,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "aaf0a69d7e567f8807f500fd8bc83c5c5a337bcac0422037f44c28d2ca1d1386"
+      "sha256": "078882dfb7440568d80006d8ef9cd82f8c2baebb84a761990884f87545302993"
     },
     {
       "path": "IDENTITY_POLICY.json",
@@ -30,11 +30,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "b1d8b4805090293c36e8dc32d40d33f30296a62c3f9c29fa967afd557e357966"
+      "sha256": "587fcd7e97b8589607af0b61fc8a7c345ea5dbd6e880e3090f63a4258a4d3d4b"
     },
     {
       "path": "scripts/verify-release.mjs",
-      "sha256": "c093e2555ee126300463beb287e3f78e83c33622102b70f0968921bca96056d3"
+      "sha256": "5a28134f9b5ae1b7d5b9b79e9739aade5269bcc7d72d0d4304ac0a4e0662de27"
     },
     {
       "path": "site/.nojekyll",
@@ -42,15 +42,15 @@
     },
     {
       "path": "site/BUILD_MANIFEST.json",
-      "sha256": "a2623a1162a379bf2fa02dfc7f4b88f923230df5a8f63498a5d4ee6236cf87c9"
+      "sha256": "e58b5d76ebb631f1d049aa75165cd7b412c4b7a2100cb823912a2099a13c3e06"
     },
     {
       "path": "site/README_PUBLIC.md",
-      "sha256": "c3fe133322e3d4d4bdd48cff446e27aa79573d36bbe5ac8f52c9e6c82eae60ab"
+      "sha256": "3f33218ca96773c3343b84c3cfdc9f52293ad1288d38d9b1124da1f0ec7bfdaa"
     },
     {
       "path": "site/app.js",
-      "sha256": "2fa5daf6c1219ab291be1dba0d74222c8f5305054225be66741f53ab6a007cc7"
+      "sha256": "e8c879b025a2cef3a2d1e646113aff703ae109ff85888f632d4711bd8935e2cd"
     },
     {
       "path": "site/commute.js",
@@ -58,7 +58,7 @@
     },
     {
       "path": "site/context.js",
-      "sha256": "89c6da8f92e85e5ff7360da17262293dba4b883a1a91777c3fa2bce833c8f786"
+      "sha256": "81c1dd794cb36430f933e0e3b662d2dd1cf01b34affa4fb3fe99f3d2d3b099aa"
     },
     {
       "path": "site/data/jobs.js",
@@ -66,7 +66,7 @@
     },
     {
       "path": "site/data/profile.js",
-      "sha256": "1620988d53ed90910fc125b39d6dd7823110057f6ad5cc675d37c6a880e130a0"
+      "sha256": "95c68e39ece760639b98c80fc7ff83e970a8fe855b7252c98053ef7ccec6295c"
     },
     {
       "path": "site/data/source-manifest.json",
@@ -78,15 +78,19 @@
     },
     {
       "path": "site/index.html",
-      "sha256": "a446d91242ad045bc6ac1d5fe7626d8c8e86550c5eeb726cd8d9b6b759bfcbce"
+      "sha256": "11384e9e0b4735c676015e251961d10de0895c4f0f86d1012cf9086c1c1b9e8a"
     },
     {
       "path": "site/model.js",
-      "sha256": "00ce3c3aa0a6efa8c736da2214b1a5741c635fbffa86d167d60dc15ffd7cdd66"
+      "sha256": "81afbc3155f320ae9246562b39cc554b908390f50a44209851aa7b403ffeb123"
     },
     {
       "path": "site/styles.css",
-      "sha256": "9fb2e42290f2a09feeecbae2d145738b424cf9ffc2bc7427ba0bbbdb0dbb3bcd"
+      "sha256": "9a513257b04a21564d3c241fecb83495980b207263ae8331c27bc39a45499ac9"
+    },
+    {
+      "path": "site/workflow.js",
+      "sha256": "5a2b2d089851c8564fa5a4024b5729b05833311c22b76f389ea2a6d6242d34d5"
     }
   ]
 }

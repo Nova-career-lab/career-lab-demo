@@ -11,7 +11,7 @@
     { key: 'no', icon: '×', label: '不感兴趣' }
   ]);
   const TYPES = new Set(FEEDBACK.map(item => item.key));
-  const emptyState = () => ({ version: 1, responses: {}, events: [] });
+  const emptyState = () => ({ version: 1, responses: {}, events: [], clocks: {} });
   function decode(raw) {
     if (!raw) return { state: emptyState(), problem: null };
     try {
@@ -30,6 +30,8 @@
         event && typeof event.jobId === 'string' && typeof event.at === 'string' &&
         (event.from === null || TYPES.has(event.from)) && (event.to === null || TYPES.has(event.to))
       ).slice(-500).map(event => ({ jobId: event.jobId, from: event.from, to: event.to, at: event.at }));
+      for(const [id,entry] of Object.entries(parsed.clocks||{}))if(id&&!['__proto__','constructor','prototype'].includes(id)&&entry&&(entry.type===null||TYPES.has(entry.type))&&typeof entry.updatedAt==='string')
+        state.clocks[id]={type:entry.type,updatedAt:entry.updatedAt};
       return { state, problem: invalid ? 'partial' : null };
     } catch (_) { return { state: emptyState(), problem: 'invalid' }; }
   }
@@ -56,7 +58,7 @@
     if (next) responses[jobId] = { type: next, updatedAt: at };
     else delete responses[jobId];
     return {
-      version: 1, responses,
+      version: 1, responses, clocks:{...(state.clocks||{}),[jobId]:{type:next,updatedAt:at}},
       events: [...state.events, { jobId, from: previous, to: next, at }].slice(-500)
     };
   }
@@ -112,7 +114,7 @@
   }
 
   const BRAND = Object.freeze({ displayName: 'Nova Career Lab', githubAccount: 'Nova-career-lab' });
-  const DEMO_VERSION = '0.2.2';
+  const DEMO_VERSION = '0.2.4';
   function publicDemoKeys(basePath, isTest) {
     let scope = String(basePath || '/').split(/[?#]/,1)[0].replace(/\/+/g,'/');
     if (!scope.startsWith('/')) scope = '/' + scope;
@@ -162,7 +164,7 @@
     if(keys?.mode!=='demo' || typeof namespace!=='string' ||
       !(namespace==='career-lab.demo.' || namespace.startsWith('career-lab.public-demo.v1.')))
       throw Error('Only Demo records can be reset');
-    const exact=[keys.feedbackKey,keys.settingsKey,keys.viewKey,keys.guideKey];
+    const exact=[keys.feedbackKey,keys.settingsKey,keys.viewKey,keys.guideKey,keys.feedbackKey+'.workflow'];
     if(exact.some(key=>typeof key!=='string'||!key.startsWith(namespace)))throw Error('Mixed storage namespaces');
     const targets=[...exact,keys.feedbackKey+'.recovery',keys.settingsKey+'.recovery',keys.viewKey+'.recovery'];
     const failures=[];

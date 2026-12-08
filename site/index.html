@@ -17,6 +17,7 @@
   <script defer src="data/worklife.js"></script>
   <script defer src="commute.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="workflow.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#jobs">跳到岗位列表</a>
@@ -35,7 +36,7 @@
     <details id="demo-guide" class="demo-guide" hidden open>
       <summary>用一份虚构档案，试着选一份想做的工作。<span id="demo-version" class="demo-version"></span></summary>
       <div class="demo-guide-content">
-        <p>你会以虚构求职者“小夏”的资料，浏览8个虚构岗位。先看看工作与生活条件，再留下自己的第一反应。</p>
+        <p>你会以虚构求职者“Nova”的资料，浏览8个虚构岗位。先看看工作与生活条件，再留下自己的第一反应。</p>
         <p class="demo-guide-icons">💗 我想做　👀 有点好奇　⚡ 想投，但不太敢　× 不感兴趣</p>
         <p>选完会收起当前岗位，继续下一份。上方分类可以找回、修改；⚡里还可以看看差距和下一小步。</p>
         <div class="demo-guide-actions"><button id="demo-start" type="button" class="demo-primary">开始体验 ↗</button><button id="demo-view-profile" type="button" class="text-button">先看虚构档案</button></div>
@@ -115,7 +116,7 @@
 
     <footer class="page-footer">
       <p>💗 想做，👀 好奇，⚡ 有点不敢，都可以先留下。</p>
-      <div><span>反馈仅保存在当前浏览器，不代表已投递。</span><button id="export-feedback" class="text-button" type="button">备份我的反馈 ↓</button></div>
+      <div><span id="feedback-save-note">反馈仅保存在当前浏览器，不代表已投递。</span><button id="export-feedback" class="text-button" type="button">备份我的反馈 ↓</button></div>
       <p id="page-data-note" class="source-note"></p>
     </footer>
   </main>

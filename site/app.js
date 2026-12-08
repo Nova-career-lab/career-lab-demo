@@ -36,6 +36,7 @@
   let settings = settingsLoaded.settings;
   let settingsRecovery = settingsLoaded.problem === 'invalid' ? settingsLoaded.raw : null;
   const lifeOpened = new Set();
+  const resumeOpened = new Set();
   function settingsNotice(message) { $('settings-notice').textContent = message; $('settings-notice').hidden = !message; }
   function syncSettingsForm() {
     $('origin-station').value = settings.originStation;
@@ -87,7 +88,8 @@
   if (sessionOnly) notice('浏览器存储暂不可用，选择只能保留到这次页面关闭。你仍可用页面底部的“备份我的反馈”保存文件。');
   else if (loaded.problem) notice('部分已有反馈未能读取。原记录会保留一份恢复副本；本页仅显示可读取的选择。');
   document.documentElement.dataset.mode = ctx.mode;
-  document.title = M.BRAND.displayName + ' · ' + (isDemo ? 'Demo 演示数据 v'+demoVersion : '私人岗位浏览 V0.1');
+  document.title = M.BRAND.displayName + ' · ' + (isDemo ? 'Demo 演示数据 v'+demoVersion : '私人求职工作台 V0.2');
+  document.querySelector('.edition').textContent=isDemo?'v'+demoVersion:'V0.2';
   $('mode-label').textContent = (isTest ? '交互测试 · ' : '') + (isDemo ? '演示模式' : '私人模式');
   function modeUrl(url) { return url + (isTest ? '?test=1' : ''); }
   $('private-mode-link').hidden = !ctx.canOpenPrivate;
@@ -96,7 +98,8 @@
   (isDemo ? $('demo-mode-link') : $('private-mode-link')).setAttribute('aria-current','page');
   $('demo-notice').hidden = !isDemo;
   $('demo-stamp').hidden = !isDemo;
-  $('dataset-date').textContent = isDemo ? '虚构示例 · 非真实招聘' : '资料核对 ' + data.checkedDate;
+  $('feedback-save-note').textContent=isDemo?'反馈仅保存在当前浏览器，不代表已投递。':'反馈先保存在浏览器，本机同步状态见“求职进度”；不代表已投递。';
+  $('dataset-date').textContent = isDemo ? '虚构示例 · 非真实招聘' : '岗位池最近导入 ' + data.checkedDate;
   $('sample-explainer').textContent = isDemo
     ? '当前为虚构通勤样本；改变条件后没有对应示例时显示Unknown。不要在演示模式填写真实个人信息。'
     : '已核查样本：' + modeDefaults.date + ' ' + modeDefaults.departureTime + ' 从' + modeDefaults.originStation + '出发。更改条件后没有核查样本则显示Unknown，可手动查询。';
@@ -192,6 +195,7 @@
       ? '已记录：' + label + (filter === 'unreviewed' ? ' · 已移出待看' : '')
       : '已撤回反馈 · 回到待看';
     toast(message + (saved ? '' : ' · 本页暂存'), true);
+    document.dispatchEvent(new CustomEvent('career-lab-feedback'));
   }
   $('dismiss-status').addEventListener('click', () => {
     pendingUndo = null; $('save-status').classList.remove('visible');
@@ -212,6 +216,7 @@
     filter = action.filter;
     render(); focusCardOrEnd(action.jobId);
     toast('已撤销上一条反馈' + (saved ? '' : ' · 本页暂存'));
+    document.dispatchEvent(new CustomEvent('career-lab-feedback'));
   });
   function worklifeFor(job) {
     const info = W.infoFor(workData, job, settings), r = info.record, route = info.route;
@@ -245,7 +250,7 @@
 
     const secondary = el('dl', 'life-secondary');
     const holiday = r?.holiday || 'Unknown';
-    const annual = holiday.match(/年休(最多)?(\d+(?:[–～-]\d+)?)日(以上)?/);
+    const annual = holiday.match(/年(?:休|間休日)?(最多)?(\d+(?:[–～-]\d+)?)日(以上)?/);
     const holidayConflict = holiday.includes('标题');
     const holidayValue = holidayConflict ? '年休天数待确认' : annual ? '年休' + (annual[1] || '') + annual[2] + '日' + (annual[3] || '') : '年休 Unknown';
     const holidayContext = holiday.split(' · ')[0];
@@ -288,9 +293,36 @@
     if (manual) {
       const link=el('a','','手动查当前路线 ↗'); link.href=manual; link.target='_blank'; link.rel='noopener noreferrer'; links.append(link);
     }
-    details.append(links,el('p','life-date',isDemo ? 'DEMO · 全部为虚构示例，无真实招聘或交通来源。' : '资料核对：' + workData.checkedDate + ' · 招聘披露与路线估算需在申请前复核。'));
+    details.append(links,el('p','life-date',isDemo ? 'DEMO · 全部为虚构示例，无真实招聘或交通来源。' : '资料核对：' + (r?.checkedDate || workData.checkedDate) + ' · 招聘披露与路线估算需在申请前复核。'));
     details.addEventListener('toggle',()=>{ if(!details.isConnected)return; if(details.open)lifeOpened.add(job.id); else lifeOpened.delete(job.id); saveDemoView(); });
     block.append(details); return block;
+  }
+  function resumeFor(job) {
+    const r=job.resumeRecommendation;
+    if(isDemo || !r?.privateOnly)return null;
+    const block=el('section','resume-guidance');
+    block.setAttribute('aria-label','简历底稿建议');
+    const row=el('div','resume-heading');
+    row.append(el('span','resume-label','建议底稿'),el('strong','resume-tag '+r.type,r.label));
+    if(r.needsTargetedAdjustment)row.append(el('span','resume-custom-note','需要针对性调整'));
+    block.append(row,el('p','resume-reason',r.reason));
+    const details=el('details','resume-details');details.open=resumeOpened.has(job.id);
+    details.append(el('summary','',r.needsTargetedAdjustment?'看调整建议与可用底稿':'看调整建议与文件'));
+    for(const text of r.adjustments||[])details.append(el('p','',text));
+    if(r.documents?.length){
+      details.append(el('p','resume-file-note',(r.needsTargetedAdjustment?'可用底稿：'+r.preferredBase+'（待调整）':'可用文件')+' · '+(r.version||'版本待确认')));
+      const links=el('div','resume-file-links');
+      for(const d of r.documents){
+        if(!/^\/api\/career-materials\/document\?id=[a-z0-9-]+$/.test(d.url))continue;
+        const a=el('a','',d.label+' ↗');a.href=d.url;a.target='_blank';a.rel='noopener noreferrer';links.append(a);
+      }details.append(links);
+    }
+    if(r.documents?.length&&!r.wordAvailable)details.append(el('p','resume-file-note','对应 Word 尚未归档；暂时提供已取得的文件。'));
+    if(!r.documents?.length)details.append(el('p','resume-file-note','暂不直接套用某一版本；请先按岗位职责确定调整底稿。'));
+    for(const warning of r.warnings||[])details.append(el('p','resume-warning',warning));
+    details.append(el('p','resume-basis',r.basis+' 真实文件仅供私人使用。'));
+    details.addEventListener('toggle',()=>{if(!details.isConnected)return;if(details.open)resumeOpened.add(job.id);else resumeOpened.delete(job.id);});
+    block.append(details);return block;
   }
   function cardFor(job) {
     const chosen = state.responses[job.id]?.type || null;
@@ -310,8 +342,10 @@
     meta.append(el('span','',job.location),el('span','',job.nonDesign ? '非设计职能' : '设计相关'));
     identity.append(title,el('p','company',job.company),meta);
     const pay=el('div','job-pay');
-    pay.append(el('p','salary',job.salaryShort + ' 万日元'),el('p','salary-note',isDemo ? '演示薪资 · 非真实招聘报价' : job.salaryShort.includes('月') ? '页面月薪 · 奖金见明细' : '页面年薪 · 具体构成见明细'));
+    const salaryText=/万|JPY|Unknown|待确认/i.test(job.salaryShort)?job.salaryShort:job.salaryShort+' 万日元';
+    pay.append(el('p','salary',salaryText),el('p','salary-note',isDemo?'演示薪资 · 非真实招聘报价':/Unknown|待确认/i.test(job.salaryShort)?'具体金额待核实':/年/.test(job.salaryShort)&&/月/.test(job.salaryShort)?'年薪／月薪构成 · 以招聘原页为准':/时薪|時給/.test(job.salaryShort)?'页面时薪 · 周工时待确认':job.salaryShort.includes('月')?'页面月薪 · 奖金见明细':'页面年薪 · 具体构成见明细'));
     header.append(identity,pay); card.append(kicker,header);
+    const resume=resumeFor(job);if(resume)card.append(resume);
     card.append(section('做什么',job.workContent,'work-section'),worklifeFor(job),
       section('为什么值得看看',job.reason,'reason-section','AI 判断'),
       section('要求与差距',job.gap,'gap-section'));
@@ -322,7 +356,7 @@
     const dl = el('dl');
     for (const [label, text] of [
       ['薪资明细', job.salary], ['岗位工作条件', job.conditions], ['女性发展与环境', job.women],
-      ['信息边界', isDemo ? '虚构人物及岗位示例，不代表真实在招、待遇或交通。' : job.availability + '。核对日期：' + data.checkedDate + '。' + (job.deadline ? '页面预计至 ' + job.deadline + '，实际开放以原页为准。' : '未披露可靠截止，实际开放以原页为准。')],
+      ['信息边界', isDemo ? '虚构人物及岗位示例，不代表真实在招、待遇或交通。' : job.availability + '。本条独立核对日期：' + (job.checkedDate || (job.evidence ? '未独立核实' : data.checkedDate)) + '。' + (job.deadline ? '记录的预计截止 ' + job.deadline + '，实际开放以原页为准。' : '未披露可靠截止，实际开放以原页为准。')],
       ['资料来源', job.origin + '；' + job.source + (job.existingJobId ? '；原岗位编号 ' + job.existingJobId : '')]
     ]) dl.append(el('dt', '', label), el('dd', '', text));
     more.append(dl);
@@ -336,6 +370,8 @@
       card.append(original);
     } else card.append(el('p','demo-link-note','演示岗位 · 无真实招聘链接，不可投递'));
 
+    const application = window.CareerLabWorkflow?.cardFor(job);
+    if (application) card.append(application);
     const bottom = el('div', 'card-bottom');
     if (chosen === 'hesitant') {
       const courage = el('details', 'courage-note');
@@ -366,6 +402,8 @@
     // Native details toggle events are asynchronous; capture visible state before a filter rerender.
     for (const card of $('jobs').children) {
       const id = card.dataset.jobId;
+      const resume=card.querySelector('.resume-details');
+      if(resume){if(resume.open)resumeOpened.add(id);else resumeOpened.delete(id);}
       const life = card.querySelector('.life-details');
       if (life) { if (life.open) lifeOpened.add(id); else lifeOpened.delete(id); }
       const more = card.querySelector('.card-more');
@@ -374,7 +412,7 @@
       if (courage) { if (courage.open) courageOpened.add(id); else courageOpened.delete(id); }
     }
     const options = lifeOptions();
-    const scoped = W.filterJobs(M.scopeJobs(data.jobs, query, category), workData, settings, options);
+    const scoped = W.filterJobs(M.scopeJobs(data.jobs, query, category), workData, settings, options).filter(job => !window.CareerLabWorkflow || window.CareerLabWorkflow.filter(job));
     const covered = data.jobs.filter(job => W.infoFor(workData, job, settings).knownRoute).length;
     $('commute-coverage').textContent = settings.originStation + ' · ' + settings.date + ' ' + settings.departureTime + '出发：' + covered + '/' + data.jobs.length + (isDemo ? '个岗位有虚构通勤示例。' : '个岗位有站间估算。') + (options.keepUnknown ? '筛选时保留Unknown。' : '已选择不保留Unknown。') + ' 当前计算方式：' + (options.basis === 'office' ? '出发站到办公室，步行未知则总时长Unknown。' : '站间，含候车与换乘，办公室步行另列。');
     const counts = M.countsFor(scoped, state);
@@ -415,6 +453,7 @@
     const file = {
       product: M.BRAND.displayName, mode: ctx.mode, isDemo, prototypeVersion: isDemo ? demoVersion : '0.1', exportedAt: new Date().toISOString(), isTest,
       datasetDate: data.checkedDate, commuteSettings: { ...settings }, ...state,
+      applicationProgress:window.CareerLabWorkflow?.applications()||{},
       jobs: data.jobs.filter(job => state.responses[job.id]).map(job => ({
         id: job.id, company: job.company, title: job.title, url: job.url,
         feedback: state.responses[job.id]
@@ -435,7 +474,7 @@
     }
     if (event.key !== storageKey) return;
     const incoming = M.decode(event.newValue);
-    if (!incoming.problem) { state = incoming.state; render(); toast('已同步同一浏览器中的反馈'); }
+    if (!incoming.problem) { state = incoming.state; render(); toast('已同步同一浏览器中的反馈'); document.dispatchEvent(new CustomEvent('career-lab-feedback')); }
   });
 
   function saveDemoView(anchor) {
@@ -525,6 +564,7 @@
       for(const id of ['demo-review-ease','demo-review-favorite','demo-review-issue'])$(id).value='';
       $('demo-review-output').value='';$('demo-resume').hidden=true;$('demo-guide').open=true;$('profile-panel').open=false;
       render();demoReady=true;reset.close();
+      document.dispatchEvent(new CustomEvent('career-lab-demo-reset'));
       notice(result.ok?'':'本页体验已重置，但浏览器未允许清除全部旧记录；刷新后可能恢复。');
       $('demo-progress-status').textContent=result.ok?'已清除当前地址下的Demo进度，可以重新体验。':'本页已重置，浏览器中的旧记录未能全部清除。';
       $('demo-guide').scrollIntoView({behavior:'smooth',block:'start'});
@@ -543,6 +583,28 @@
     if(resumeView.problem==='invalid')$('demo-progress-status').textContent='浏览位置未能读取，岗位反馈仍单独保留。';
   }
 
+  window.CareerLabBridge = {
+    keys, data: () => data, feedback: () => state, render,
+    showRecordedJobs(){if(filter==='unreviewed')filter='all';render();},
+    adoptFeedback(value) {
+      const checked=M.decode(JSON.stringify(value));
+      if(checked.problem)throw Error('同步反馈未通过校验');
+      state=checked.state;
+      const saved=M.writeStorage(storage,storageKey,state,recoveryRaw);
+      if(saved){recoveryRaw=null;sessionOnly=false;notice('');}
+      else notice('本机记录已读取，但浏览器未允许保存；关闭后可从本机恢复。');
+    },
+    adoptJobs(value,worklife) {
+      if(isDemo || !value || !Array.isArray(value.jobs) || value.jobs.some(j=>!j.id||!j.url||j.id.startsWith('demo:')))
+        throw Error('私人岗位同步校验失败');
+      data.jobs=value.jobs;data.checkedDate=value.checkedDate;
+      if(worklife&&!worklife.isDemo&&Array.isArray(worklife.records))workData.records=worklife.records;
+      jobIds.splice(0,jobIds.length,...data.jobs.map(j=>j.id));
+      $('total-count').textContent=data.jobs.length;
+      $('explore-count').textContent=data.jobs.filter(j=>j.nonDesign).length;
+      $('dataset-date').textContent='最近导入 '+data.checkedDate+' · 各岗位核实状态见原页';
+    }
+  };
   if(isDemo)initDemoExperience();
   render();
   demoReady=isDemo;

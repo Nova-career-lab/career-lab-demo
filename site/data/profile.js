@@ -1,7 +1,7 @@
 window.CAREER_LAB_PROFILE = {
   "isDemo": true,
   "fictional": true,
-  "name": "小夏（虚构女性求职者）",
+  "name": "Nova（虚构女性求职者）",
   "gender": "女性（虚构设定）",
   "summary": "从客户支持和文化活动协调出发，想尝试更接近用户与产品的工作。",
   "education": [

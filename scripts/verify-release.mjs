@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {runInNewContext} from 'node:vm';
 
-export const siteFiles=['index.html','styles.css','app.js','model.js','commute.js','context.js',
+export const siteFiles=['index.html','styles.css','app.js','model.js','commute.js','workflow.js','context.js',
   'data/jobs.js','data/worklife.js','data/profile.js','data/source-manifest.json',
   'README_PUBLIC.md','BUILD_MANIFEST.json','.nojekyll'];
 export const releaseFiles=[...siteFiles.map(n=>'site/'+n),'README.md','PRIVACY.md','CHANGELOG.md',

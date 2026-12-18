@@ -1,6 +1,6 @@
 {
   "product": "Nova Career Lab Public Demo",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "fictional": true,
   "identity": "configured-project-identity",
   "files": [
@@ -18,7 +18,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "078882dfb7440568d80006d8ef9cd82f8c2baebb84a761990884f87545302993"
+      "sha256": "8d7ca02e848b1f65affd8d61cb26bf08c05a67f42967c553d209e55ac9d4cf0a"
     },
     {
       "path": "IDENTITY_POLICY.json",
@@ -26,15 +26,15 @@
     },
     {
       "path": "PRIVACY.md",
-      "sha256": "f3aa0c9b7d5babbaffad84e9f7d4f2fdb22a23ada100e1e6845d4ce3f9d66d83"
+      "sha256": "0006f730b517ef38982457506fa371a8d3630967d07796292cb414354824481f"
     },
     {
       "path": "README.md",
-      "sha256": "587fcd7e97b8589607af0b61fc8a7c345ea5dbd6e880e3090f63a4258a4d3d4b"
+      "sha256": "3d08c28d3c087a2c6420cb86c0af728154c6b1d3f07552cfc42f1e302f72cc9c"
     },
     {
       "path": "scripts/verify-release.mjs",
-      "sha256": "5a28134f9b5ae1b7d5b9b79e9739aade5269bcc7d72d0d4304ac0a4e0662de27"
+      "sha256": "6a4729b0d78bf4ae857ce830a1159867ee2a0b16a3d7e607573ec46e066639d5"
     },
     {
       "path": "site/.nojekyll",
@@ -42,11 +42,11 @@
     },
     {
       "path": "site/BUILD_MANIFEST.json",
-      "sha256": "e58b5d76ebb631f1d049aa75165cd7b412c4b7a2100cb823912a2099a13c3e06"
+      "sha256": "fbb43f85cac24ca049e7cbbec3743fda1611a4e52da9e3a331424062b7b0d448"
     },
     {
       "path": "site/README_PUBLIC.md",
-      "sha256": "3f33218ca96773c3343b84c3cfdc9f52293ad1288d38d9b1124da1f0ec7bfdaa"
+      "sha256": "7497fd46ec4f4c505017ee36ccb3d2d49335e85a58096ddab0c1ce1def551e5a"
     },
     {
       "path": "site/app.js",
@@ -58,7 +58,7 @@
     },
     {
       "path": "site/context.js",
-      "sha256": "81c1dd794cb36430f933e0e3b662d2dd1cf01b34affa4fb3fe99f3d2d3b099aa"
+      "sha256": "e118f5ff9605bfca4291f05dca3a8f8ab513cd4c9ad5a5a9fb46f0212ab3c959"
     },
     {
       "path": "site/data/jobs.js",
@@ -77,12 +77,24 @@
       "sha256": "b3be8857e764a451edb5d054f0cff439a99976d27b68a8998bd11e3c0cab502e"
     },
     {
+      "path": "site/discovery-model.js",
+      "sha256": "a563b2cb78f71a3bcdac94a336028817e2f9597f7d8fd7d84bd7f0741137bfce"
+    },
+    {
+      "path": "site/discovery.css",
+      "sha256": "301183316184c73d9e8f050b32434e4feac3588c06c381c143c52ccd5381f87d"
+    },
+    {
+      "path": "site/discovery.js",
+      "sha256": "8f3eab86763a07261c3e0213c0de4df0c76895329a1923789da80da9ebefa51a"
+    },
+    {
       "path": "site/index.html",
-      "sha256": "11384e9e0b4735c676015e251961d10de0895c4f0f86d1012cf9086c1c1b9e8a"
+      "sha256": "23a6f98032091887715d301c4741b728f312c28f1b394cb1f3555bb09c65f9d3"
     },
     {
       "path": "site/model.js",
-      "sha256": "81afbc3155f320ae9246562b39cc554b908390f50a44209851aa7b403ffeb123"
+      "sha256": "45bf09c6fad3d5fc37721faf0c8a6d3163122aaab615ee024fd1b705ccfd4c70"
     },
     {
       "path": "site/styles.css",

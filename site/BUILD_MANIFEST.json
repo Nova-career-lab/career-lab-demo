@@ -1,5 +1,5 @@
 {
-  "version": "0.2.4",
+  "version": "0.3.0",
   "isDemo": true,
   "source": "Shared UI plus independently fictional Demo data; LF text output",
   "files": [
@@ -9,7 +9,7 @@
     },
     {
       "path": "README_PUBLIC.md",
-      "sha256": "3f33218ca96773c3343b84c3cfdc9f52293ad1288d38d9b1124da1f0ec7bfdaa"
+      "sha256": "7497fd46ec4f4c505017ee36ccb3d2d49335e85a58096ddab0c1ce1def551e5a"
     },
     {
       "path": "app.js",
@@ -21,7 +21,7 @@
     },
     {
       "path": "context.js",
-      "sha256": "81c1dd794cb36430f933e0e3b662d2dd1cf01b34affa4fb3fe99f3d2d3b099aa"
+      "sha256": "e118f5ff9605bfca4291f05dca3a8f8ab513cd4c9ad5a5a9fb46f0212ab3c959"
     },
     {
       "path": "data/jobs.js",
@@ -40,12 +40,24 @@
       "sha256": "b3be8857e764a451edb5d054f0cff439a99976d27b68a8998bd11e3c0cab502e"
     },
     {
+      "path": "discovery-model.js",
+      "sha256": "a563b2cb78f71a3bcdac94a336028817e2f9597f7d8fd7d84bd7f0741137bfce"
+    },
+    {
+      "path": "discovery.css",
+      "sha256": "301183316184c73d9e8f050b32434e4feac3588c06c381c143c52ccd5381f87d"
+    },
+    {
+      "path": "discovery.js",
+      "sha256": "8f3eab86763a07261c3e0213c0de4df0c76895329a1923789da80da9ebefa51a"
+    },
+    {
       "path": "index.html",
-      "sha256": "11384e9e0b4735c676015e251961d10de0895c4f0f86d1012cf9086c1c1b9e8a"
+      "sha256": "23a6f98032091887715d301c4741b728f312c28f1b394cb1f3555bb09c65f9d3"
     },
     {
       "path": "model.js",
-      "sha256": "81afbc3155f320ae9246562b39cc554b908390f50a44209851aa7b403ffeb123"
+      "sha256": "45bf09c6fad3d5fc37721faf0c8a6d3163122aaab615ee024fd1b705ccfd4c70"
     },
     {
       "path": "styles.css",

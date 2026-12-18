@@ -114,7 +114,7 @@
   }
 
   const BRAND = Object.freeze({ displayName: 'Nova Career Lab', githubAccount: 'Nova-career-lab' });
-  const DEMO_VERSION = '0.2.4';
+  const DEMO_VERSION = '0.3.0';
   function publicDemoKeys(basePath, isTest) {
     let scope = String(basePath || '/').split(/[?#]/,1)[0].replace(/\/+/g,'/');
     if (!scope.startsWith('/')) scope = '/' + scope;

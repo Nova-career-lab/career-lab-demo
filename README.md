@@ -1,4 +1,4 @@
-# Nova Career Lab · Public Demo v0.2.4
+# Nova Career Lab · Public Demo v0.3.0
 
 主动发现职业可能性的求职网页体验。以虚构女性求职者Nova的完整经历、教育、技能和偏好为背景，提供8个虚构岗位及通勤信息。人物与招聘均为演示数据，不能实际投递。
 
@@ -34,8 +34,13 @@ GitHub Pages使用GitHub Actions。工作流只允许手动运行，并默认不
 
 参阅[PRIVACY.md](PRIVACY.md)、[CHANGELOG.md](CHANGELOG.md)。
 
-## v0.2.4
+## v0.3.0
 
 延续米白与深绿，以开放式条目、细线、留白和字号组织信息；四种反馈、通勤筛选与本地体验进度保持。示例人物统一为Nova，八个岗位、薪资和路线仍为虚构数据。演示投递进度只用于本机体验，不会发送申请或采集个人资料。
 
 公开体验：https://nova-career-lab.github.io/career-lab-demo/
+
+
+## Career Discovery
+
+同一页面新增7道可多选、可跳过的问题，从兴趣、工作方式、成就感及团队期待出发，用本地规则整理Career Card。卡片可以下载为PNG，也可以截图；它不是科学性格测评、能力验证或职业资格判断，未出现的职业仍值得探索。无需姓名、简历、登录或API。回答和卡片仅在当前浏览器处理，与岗位反馈及求职管理记录分别保存。探索重置只清探索回答，整站Demo重置包含探索回答。

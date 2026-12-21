@@ -156,13 +156,16 @@
       timer = setTimeout(() => { $('save-status').classList.remove('visible'); }, 3200);
     }
   }
+  let demoDeck;
   function focusCardOrEnd(id) {
+    if (demoDeck) { demoDeck.draw(id); id=demoAnchorId; }
     saveDemoView(id);
     const card = Array.from($('jobs').children).find(item => item.dataset.jobId === id);
     const target = card || (!$('empty-state').hidden ? $('empty-state') : $('feedback-filters'));
     requestAnimationFrame(() => {
       if (!target.isConnected) return;
       target.focus({ preventScroll: true });
+      if (demoDeck && target.getBoundingClientRect().top >= 0 && target.getBoundingClientRect().top < innerHeight * .5) return;
       target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     });
   }
@@ -434,6 +437,7 @@
     $('empty-message').textContent = finished ? '你留下的想法都保存在上方反馈分类中。可以再看看喜欢、好奇，或有点不敢投的机会。' : options.maxMinutes !== 'all' || options.remote !== 'all' ? '可以放宽通勤或远程条件，或查看全部岗位。Unknown 不代表不适合。' : query || category !== 'all'
       ? '试着换一个关键词，或放宽机会类型。'
       : filter === 'all' ? '岗位资料暂未载入。' : '还没有标记为这一类的岗位。可以先看看其他机会。';
+    demoDeck?.draw();
     saveDemoView();
   }
   $('search').addEventListener('input', event => { query = event.target.value; render(); });
@@ -446,6 +450,7 @@
   $('view-all-records').addEventListener('click', () => {
     filter = 'all'; query = ''; category = 'all'; resetLifeFilters();
     $('search').value = ''; $('category').value = 'all'; render();
+    if(demoDeck) return focusCardOrEnd(demoAnchorId);
     $('feedback-filters').scrollIntoView({ behavior: 'smooth', block: 'start' });
     $('feedback-filters').querySelector('[data-filter="all"]').focus({ preventScroll: true });
   });
@@ -512,7 +517,7 @@
     $('demo-start').addEventListener('click',()=>{
       try{storage.setItem(keys.guideKey,'done');}catch(_){}
       $('demo-guide').open=false;
-      focusCardOrEnd(Array.from($('jobs').children)[0]?.dataset.jobId || null);
+      focusCardOrEnd(demoAnchorId || Array.from($('jobs').children)[0]?.dataset.jobId || null);
     });
     $('demo-view-profile').addEventListener('click',()=>{
       $('profile-panel').open=true;$('profile-panel').scrollIntoView({behavior:'smooth',block:'start'});
@@ -583,6 +588,165 @@
     if(resumeView.problem==='invalid')$('demo-progress-status').textContent='浏览位置未能读取，岗位反馈仍单独保留。';
   }
 
+  // The demo reuses the existing controls and their event handlers. Only the
+  // presentation changes; the view key still belongs to this demo and path.
+  function createDemoDeck() {
+    const main = $('job-browser'), cards = $('jobs'), find = s => document.querySelector(s);
+    const box = cls => el('div', cls);
+    const action = (label, fn, cls='') => {
+      const b = el('button', cls, label);
+      b.type = 'button'; b.addEventListener('click', fn); return b;
+    };
+    const mast = find('.masthead'), nav = find('.lab-sections');
+    mast.insertBefore(nav, find('.mode-controls'));
+    find('.wordmark').href = '#opportunities';
+    const layout = box('d-layout'), rail = el('aside','d-rail'), deck = box('d-deck');
+    rail.id = 'demo-filters'; rail.setAttribute('aria-label','岗位筛选');
+    const toggle = action('筛选与进度', () => {
+      const open = rail.classList.toggle('shown');
+      toggle.setAttribute('aria-expanded', String(open));
+      if (open) rail.scrollIntoView({block:'nearest'});
+    },'d-mobile');
+    toggle.setAttribute('aria-expanded','false'); toggle.setAttribute('aria-controls', rail.id);
+    function closeFilters() {
+      if (!rail.classList.contains('shown')) return;
+      rail.classList.remove('shown'); toggle.setAttribute('aria-expanded','false');
+      toggle.focus({preventScroll:true});
+      if (tools.getBoundingClientRect().top<0) tools.scrollIntoView({block:'start'});
+    }
+    $('feedback-filters').addEventListener('click',e=>{if(e.target.closest('button'))closeFilters();});
+    const railHead = box('d-rail-h'), filters = el('details','d-filters');
+    railHead.append(el('strong','','岗位筛选'), action('重置筛选', () => { $('reset-filters').click(); closeFilters(); }, 'd-link'), action('收起',closeFilters,'d-mobile d-link'));
+    const sort = $('job-sort');
+    filters.append(el('summary','','通勤与远程筛选'), find('.life-filters'), $('commute-coverage'));
+    const stage = $('application-filter');
+    rail.append(railHead,find('.query-controls'),$('feedback-filters'),stage.closest('label'),
+      sort.closest('label'),filters);
+    for (const id of ['reset-filters','view-all-records']) $(id).addEventListener('click',()=>{
+      if (stage.value !== 'all') { stage.value='all'; stage.dispatchEvent(new Event('change')); }
+    },true);
+    const tools=box('d-tools'), kicker=box('d-kicker'), pos=box('d-pos'), counter=el('strong','d-count');
+    const prev=action('← 上一份',()=>turn(-1)), next=action('下一份 →',()=>turn(1));
+    counter.setAttribute('aria-live','polite');
+    pos.append(counter,prev,next); tools.append(toggle,kicker,pos);
+    const foot=box('d-foot'); foot.append($('result-count'),$('browse-instruction'));
+    deck.append($('storage-notice'),tools,cards,$('empty-state'),foot);
+    layout.append(rail,deck);
+    const extra=box('d-extra'), bar=box('d-utility'), guide=$('demo-guide'), profilePanel=$('profile-panel');
+    const look=action('Nova 的档案',()=> $('demo-view-profile').click(),'text-button');
+    const controls=$('demo-tools');
+    $('demo-resume').setAttribute('aria-label','继续上次浏览');
+    controls.querySelector('.demo-tool-buttons').prepend(look);
+    const firstTime=guide.open;
+    $('demo-notice').querySelector('p').textContent='Nova 的档案、招聘、薪资与通勤均为虚构，请勿用于实际投递。';
+    guide.open=false;
+    const start=$('demo-start'), help=$('demo-show-guide'), progress=$('demo-progress-status');
+    bar.append($('demo-notice'),controls);
+    const welcome=box('d-welcome');
+    welcome.append(el('span','','先凭直觉选一个符号。选完自动翻页，随时可以撤销。'),$('demo-start'));
+    welcome.hidden=!firstTime;
+    start.addEventListener('click',()=>{welcome.hidden=true;});
+    help.addEventListener('click',()=>{welcome.hidden=false;});
+    const provenance=box('d-foot');
+    provenance.append(progress,$('dataset-date'));
+    extra.append(find('.commute-settings'),$('workflow-panel'),provenance);
+    main.prepend(bar,welcome,guide,profilePanel,layout,extra);
+    find('.intro').hidden=true; find('.browse-tools').hidden=true;
+    const dlg=el('dialog','d-dialog'), top=box('d-top'), heading=el('h2'), content=box('d-body');
+    heading.id='demo-detail-title'; dlg.setAttribute('aria-labelledby',heading.id);
+    top.append(heading,action('关闭 ×',()=>dlg.close()));
+    dlg.append(top,content); document.body.append(dlg);
+    let restoreDetail;
+    dlg.addEventListener('close',()=>{restoreDetail?.(); restoreDetail=null; content.replaceChildren();});
+    function show(label,node,after) {
+      const marker=document.createComment('detail');
+      node.before(marker);
+      restoreDetail=()=>{ marker.replaceWith(node); after?.(); };
+      heading.textContent=label; content.replaceChildren(node);
+      if (node.tagName==='DETAILS') node.open=true;
+      dlg.showModal(); content.scrollTop=0;
+    }
+    function row(name,value) {
+      const line=box('d-row');
+      line.append(el('span','d-label',name),el('div','d-v',value));
+      return line;
+    }
+    function metric(name,value,a,b){
+      const stat=el('section','d-stat');
+      stat.append(el('div','d-label',name),el('strong','',value),el('div','d-line',a),el('div','d-line',b));
+      return stat;
+    }
+    function dress(card,j) {
+      const part=s=>card.querySelector(s), title=box('d-title'), identity=box('d-identity');
+      const info=W.infoFor(workData,j,settings),r=info.record||{},route=info.route;
+      const aux=box('d-original');
+      identity.append(part('h3'),el('div','d-company',j.company+' · '+j.location));
+      aux.append(el('span','',j.ref+'  /  '+(j.nonDesign?'非设计职能':'设计相关')),part('.demo-card-label'));
+      title.append(identity,aux);
+      const stats=box('d-stats');
+      const leave=(r.holiday||'').match(/年休(\d+)日/);
+      const rest=metric('年间休日',leave?leave[1]+' 日':'待确认',(r.hours||'时间待确认').replace('虚构：',''),
+        '实际加班  '+(!r.overtime||r.overtime.includes('Unknown')?'待确认':r.overtime.replace('示例','')));
+      rest.querySelector('strong').append(el('small','d-week',r.holiday?.split(' · ')[0]||''));
+      const remote={onsite:'原则到岗',hybrid:r.remoteDetail?.match(/每周\d+天远程/)?.[0]||'混合办公',allowed:'可远程 · 频率待确认',negotiable:'可协商远程',conflict:'远程条件有冲突',unknown:'远程情况待确认'};
+      const pay=j.salaryShort.replace(/^年薪\s*/, '');
+      stats.append(metric('薪资  /  日元',/万|Unknown/.test(pay)?pay:pay+' 万',j.salaryShort.includes('年薪')?'年薪':'薪资见详情','虚构薪资范围'),rest,
+        metric('站间单程 · 估算',info.knownRoute?'约 '+route.stationMinutes+' 分 · '+route.transfers+' 次换乘':'时间待核',
+          remote[r.remoteType]||remote.unknown,Number.isInteger(r.officeDaysConfirmed)?'每周 '+r.officeDaysConfirmed+' 天到岗':'每周到岗待核'));
+      const trip=box('d-trip'), path=box('d-path');
+      const stops=info.knownRoute&&route.path?route.path.replace(/^虚构公共交通路线：/,'').split('→'):[settings.originStation,r.destination||'终点待确认'];
+      if(!info.knownRoute)path.classList.add('unknown');
+      stops.forEach(s=>path.append(el('span','',s.trim())));
+      trip.append(path,el('div','d-address',(info.totalMinutes!=null?'出发站到办公室约 '+info.totalMinutes+' 分  /  ':'')+(r.address||j.location)));
+      const lines=box('d-lines');
+      lines.append(row('工作内容',j.workContent),row('值得一试',j.reason),row('能力差距',j.gap),row('下一步',j.nextStep));
+      const menu=box('d-menu'), more=part('.card-more'),life=part('.worklife-panel'),app=part('.application-details');
+      const archive=box('d-archive');archive.hidden=true;
+      const courage=part('.courage-note')||el('details','courage-note');
+      if(!courage.firstChild)courage.append(el('summary','','⚡ 看看可以怎么试'),row('已有依据',j.reason),row('需要补充',j.gap),row('下一步',j.nextStep));
+      archive.append(courage,life,more);
+      menu.append(action('⚡ Apply Anyway',()=>show('想投，但不太敢',courage),'d-apply'),
+        action('女性发展与工作条件',()=>show('岗位详情 · 演示数据',more)),
+        action('通勤与路线',()=>show('通勤与工作方式',life)));
+      if(app){
+        archive.append(app);
+        const stageName=()=>app.querySelector('summary').textContent.replace('投递进度','投递');
+        const edit=action(stageName(),()=>show('投递记录 · 仅限虚构体验',app,()=>{edit.textContent=stageName();}));
+        menu.append(edit);
+      }
+      const choices=box('d-choices');choices.append(part('.feedback-buttons'));
+      card.classList.add('d-card');card.replaceChildren(title,stats,trip,lines,menu,choices,archive);
+    }
+    let ids=[];
+    function draw(preferred=demoAnchorId){
+      const nodes=Array.from(cards.children),prior=ids;
+      ids=nodes.map(n=>n.dataset.jobId);
+      demoAnchorId=ids.includes(preferred)?preferred:(prior.includes(preferred)&&M.nextVisibleId(prior,ids,preferred))||ids[0]||null;
+      const index=ids.indexOf(demoAnchorId),card=nodes[index];
+      nodes.forEach(c=>{c.hidden=c!==card;});
+      const job=data.jobs.find(j=>j.id===demoAnchorId);
+      if(card&&!card.classList.contains('d-card'))dress(card,job);
+      kicker.textContent=job?categoryNames[job.category]+'   /   '+(M.FEEDBACK.find(x=>x.key===card.dataset.feedback)?.label||'待看'):'暂无结果';
+      counter.textContent=(index+1)+' / '+ids.length;prev.disabled=index<=0;next.disabled=index<0||index===ids.length-1;
+    }
+    function turn(delta){
+      const id=ids[ids.indexOf(demoAnchorId)+delta];if(!id)return;
+      draw(id);saveDemoView(id);
+      if(tools.getBoundingClientRect().top<0)tools.scrollIntoView({block:'start'});
+    }
+    document.addEventListener('keydown',e=>{
+      if(main.hidden||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.isComposing||find('dialog[open]')||e.target.closest('input,select,textarea,[contenteditable]'))return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();turn(e.key==='ArrowLeft'?-1:1);}
+    });
+    $('job-sort').addEventListener('change',()=>{draw(ids[0]);saveDemoView();});
+    document.addEventListener('career-lab-demo-reset',()=>{
+      welcome.hidden=false;rail.classList.remove('shown');toggle.setAttribute('aria-expanded','false');
+      stage.value='all';stage.dispatchEvent(new Event('change'));draw(ids[0]);
+    });
+    draw();
+    return {draw};
+  }
+
   window.CareerLabBridge = {
     keys, data: () => data, feedback: () => state, render,
     showRecordedJobs(){if(filter==='unreviewed')filter='all';render();},
@@ -608,4 +772,5 @@
   if(isDemo)initDemoExperience();
   render();
   demoReady=isDemo;
+  if(isDemo) document.addEventListener('DOMContentLoaded',()=>{demoDeck=createDemoDeck();},{once:true});
 })();

@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "isDemo": true,
   "source": "Shared UI plus independently fictional Demo data; LF text output",
   "files": [
@@ -9,11 +9,11 @@
     },
     {
       "path": "README_PUBLIC.md",
-      "sha256": "7497fd46ec4f4c505017ee36ccb3d2d49335e85a58096ddab0c1ce1def551e5a"
+      "sha256": "f854d81f08d0e6b3148645d416cb1cd2a83d377f8b7369dfae74b638e701666f"
     },
     {
       "path": "app.js",
-      "sha256": "e8c879b025a2cef3a2d1e646113aff703ae109ff85888f632d4711bd8935e2cd"
+      "sha256": "383b15fa8615842cfc55a0b6a7c85e27d63e81f7c7c3953aaa6f438185145e4f"
     },
     {
       "path": "commute.js",
@@ -21,7 +21,7 @@
     },
     {
       "path": "context.js",
-      "sha256": "e118f5ff9605bfca4291f05dca3a8f8ab513cd4c9ad5a5a9fb46f0212ab3c959"
+      "sha256": "11fc42b5bdf82934f49c131fe8e969013b2f9c4f0b88f50a920a96aab9cd6d0b"
     },
     {
       "path": "data/jobs.js",
@@ -49,7 +49,7 @@
     },
     {
       "path": "discovery.js",
-      "sha256": "8f3eab86763a07261c3e0213c0de4df0c76895329a1923789da80da9ebefa51a"
+      "sha256": "547d9fdeed2faf9c4a5d1e3b6e966a04bdc63c5dcf305ae9a1826a34cf3fd66b"
     },
     {
       "path": "index.html",
@@ -57,11 +57,11 @@
     },
     {
       "path": "model.js",
-      "sha256": "45bf09c6fad3d5fc37721faf0c8a6d3163122aaab615ee024fd1b705ccfd4c70"
+      "sha256": "2ae90af5d25bd0349edb4393ca07beb9d435565dd05e7394b575ab18f2845a55"
     },
     {
       "path": "styles.css",
-      "sha256": "9a513257b04a21564d3c241fecb83495980b207263ae8331c27bc39a45499ac9"
+      "sha256": "fa50edc527f2cfa6ced34d0bcdb1c8c58dcb49704be5295b3885752df2f1e58c"
     },
     {
       "path": "workflow.js",

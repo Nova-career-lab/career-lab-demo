@@ -49,14 +49,14 @@ function showRoute(moveFocus=false){const discovery=location.hash==='#discovery'
 window.addEventListener('hashchange',()=>showRoute(true));render();showRoute();
 async function download(){
  await document.fonts.ready;const r=D.result(state),canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1440;const c=canvas.getContext('2d');if(!c)throw Error();
- const paper='#F7F6F2',green='#305B50',ink='#252D28',muted='#667369';c.fillStyle=paper;c.fillRect(0,0,1080,1440);
+ const paper=(ctx.mode==='demo'?'#F8FBFF':'#F7F6F2'),green=(ctx.mode==='demo'?'#3369AD':'#305B50'),ink=(ctx.mode==='demo'?'#20334A':'#252D28'),muted=(ctx.mode==='demo'?'#556B84':'#667369');c.fillStyle=paper;c.fillRect(0,0,1080,1440);
  function text(s,x,y,size=30,color=ink,bold=false){c.fillStyle=color;c.font=(bold?'600 ':'400 ')+size+'px Arial,"Microsoft YaHei",sans-serif';c.textBaseline='top';c.fillText(s,x,y);}
  function wrap(s,x,y,size,width,maxLines=2,color=ink){let line='',lines=[];c.font='400 '+size+'px Arial,"Microsoft YaHei",sans-serif';for(const ch of s){if(c.measureText(line+ch).width>width&&line){lines.push(line);line=ch;}else line+=ch;}if(line)lines.push(line);lines.slice(0,maxLines).forEach((v,i)=>text(v,x,y+i*(size*1.5),size,color));}
  text('NOVA CAREER LAB',72,65,23,green,true);text('CAREER CARD / 01',737,65,20,green);text('此刻，我想',72,157,76,green);text('这样工作。',72,253,90,green);
  text('我在意的工作方式',72,402,23,muted);(r.preferences.length?r.preferences:['还在寻找自己的工作节奏']).forEach((v,i)=>text(v,72+(i%2)*470,452+Math.floor(i/2)*55,33,ink));
- c.fillStyle='#CCD3CA';c.fillRect(72,586,936,1);text(r.hasDirectionBasis?'先去看看这些工作':'还没想好，可以先了解',72,618,23,muted);
+ c.fillStyle=(ctx.mode==='demo'?'#D2E1F1':'#CCD3CA');c.fillRect(72,586,936,1);text(r.hasDirectionBasis?'先去看看这些工作':'还没想好，可以先了解',72,618,23,muted);
  r.directions.forEach((d,i)=>{text(d.title,72,672+i*123,35,green);wrap(d.roles,72,724+i*123,24,920,2,muted);});
- c.fillStyle='#CCD3CA';c.fillRect(72,1056,936,1);text('我想遇到的团队',72,1093,23,muted);wrap((r.environment.length?r.environment:['团队期待，还想慢慢想']).join(' / '),72,1143,32,930,2,ink);
+ c.fillStyle=(ctx.mode==='demo'?'#D2E1F1':'#CCD3CA');c.fillRect(72,1056,936,1);text('我想遇到的团队',72,1093,23,muted);wrap((r.environment.length?r.environment:['团队期待，还想慢慢想']).join(' / '),72,1143,32,930,2,ink);
  text('当下偏好，不是能力结论或职业边界。',72,1314,25,green);text('本地规则整理 · 非科学人格测评',72,1360,21,muted);
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error();const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='Career-Card.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
